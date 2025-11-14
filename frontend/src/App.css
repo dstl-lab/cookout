@@ -1,0 +1,375 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 2rem;
+  background: #f5f5f5;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.header-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.header h1 {
+  color: #000;
+  font-size: 3.5rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.header-emoji {
+  font-size: 3rem;
+}
+
+.header-subtitle {
+  color: #666;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.next-person-button {
+  padding: 0.75rem 1.5rem;
+  background: #4caf50;
+  border: 3px solid #388e3c;
+  color: white;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 1rem;
+}
+
+.next-person-button:hover {
+  background: #388e3c;
+  transform: translateY(-2px);
+}
+
+.reset-button {
+  padding: 0.75rem 1.5rem;
+  background: white;
+  border: 3px solid #333;
+  color: #333;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 1rem;
+}
+
+.reset-button:hover {
+  background: #333;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.teams-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.team-card {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  border: 4px solid #333;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.team-card:nth-child(1) {
+  background: #e8f5e9;
+  border-color: #4caf50;
+}
+
+.team-card:nth-child(2) {
+  background: #fff3e0;
+  border-color: #ff9800;
+}
+
+.team-card:nth-child(3) {
+  background: #e3f2fd;
+  border-color: #2196f3;
+}
+
+.team-card:nth-child(4) {
+  background: #fce4ec;
+  border-color: #e91e63;
+}
+
+.team-card:nth-child(5) {
+  background: #f3e5f5;
+  border-color: #9c27b0;
+}
+
+.team-card:nth-child(6) {
+  background: #e0f2f1;
+  border-color: #009688;
+}
+
+.team-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.team-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 3px solid currentColor;
+}
+
+.team-card:nth-child(1) .team-header {
+  color: #4caf50;
+}
+
+.team-card:nth-child(2) .team-header {
+  color: #ff9800;
+}
+
+.team-card:nth-child(3) .team-header {
+  color: #2196f3;
+}
+
+.team-card:nth-child(4) .team-header {
+  color: #e91e63;
+}
+
+.team-card:nth-child(5) .team-header {
+  color: #9c27b0;
+}
+
+.team-card:nth-child(6) .team-header {
+  color: #009688;
+}
+
+.team-header h2 {
+  font-size: 1.75rem;
+  color: #000;
+  font-weight: 700;
+}
+
+.team-score {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: inherit;
+  padding: 0.25rem 0.75rem;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  border: 2px solid currentColor;
+}
+
+.members-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.member-button {
+  padding: 1rem 1.25rem;
+  background: white;
+  border: 3px solid #333;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.member-button:hover {
+  background: #333;
+  color: white;
+  transform: translateX(5px);
+}
+
+.member-button:active {
+  transform: translateX(5px) scale(0.98);
+}
+
+/* Dialog styles */
+.dialog {
+  background: white;
+  border-radius: 16px;
+  border: 4px solid #333;
+  padding: 1rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  animation: slideDown 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  justify-content: space-between;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.dialog h3 {
+  font-size: 1.25rem;
+  color: #000;
+  margin: 0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dialog-member {
+  font-size: 1.1rem;
+  color: #666;
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.points-input-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  max-width: 300px;
+}
+
+.points-input-container label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap;
+}
+
+.points-input-container input {
+  flex: 1;
+  padding: 0.5rem;
+  font-size: 1.1rem;
+  border: 3px solid #333;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.points-input-container input:focus {
+  outline: none;
+  border-color: #000;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+}
+
+.dialog-buttons {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.button-confirm,
+.button-cancel {
+  padding: 0.75rem 1.25rem;
+  font-size: 1.5rem;
+  border: 3px solid #333;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 700;
+}
+
+.button-confirm {
+  background: #4caf50;
+  color: white;
+  border-color: #388e3c;
+}
+
+.button-confirm:hover:not(:disabled) {
+  transform: scale(1.05);
+  background: #388e3c;
+}
+
+.button-cancel {
+  background: #f44336;
+  color: white;
+  border-color: #d32f2f;
+}
+
+.button-cancel:hover:not(:disabled) {
+  transform: scale(1.05);
+  background: #d32f2f;
+}
+
+.button-confirm:disabled,
+.button-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.button-confirm:active:not(:disabled),
+.button-cancel:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .app {
+    padding: 1rem;
+  }
+
+  .header h1 {
+    font-size: 2.5rem;
+  }
+
+  .header-emoji {
+    font-size: 2.25rem;
+  }
+
+  .header-subtitle {
+    font-size: 1rem;
+  }
+
+  .teams-container {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .team-card {
+    padding: 1.5rem;
+  }
+
+  .dialog {
+    min-width: 300px;
+    margin: 1rem;
+  }
+}

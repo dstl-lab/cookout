@@ -1,0 +1,10 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Cookout backend API"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.121.2",
+    "uvicorn>=0.38.0",
+    "pydantic>=2.12.4",
+]
